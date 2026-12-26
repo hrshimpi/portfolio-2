@@ -109,6 +109,12 @@ export const certifications = [
   { name: "Professional Cloud Developer", url: "https://www.credly.com/badges/dc87a55d-6757-4cce-866c-cdbbaf0da7d6" },
 ];
 
+export const pastCertifications = [
+  "Google Cloud Professional Cloud Architect",
+  "Google Cloud Associate Cloud Engineer",
+  "HashiCorp Terraform Associate",
+];
+
 export const skills = [
   ["Production", "GCP, AWS, Terraform, Kubernetes, Docker, Airflow / Cloud Composer, BigQuery, Cloud Build, Jenkins, IAM / VPC, Python, SQL, LangChain, AWS Bedrock, OpenSearch, React, TypeScript"],
   ["Projects & Research", "AWS IoT Core, MQTT, SageMaker, FastAPI, pgvector, Vertex AI / Gemini, Angular, Node.js, Express, PostgreSQL, MongoDB"],

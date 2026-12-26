@@ -4,7 +4,7 @@ import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Reveal from "./components/Reveal";
 import {
-  certifications, education, email, experience, github, linkedin, moreProjects, navLinks, projects, proof, skills, type Project,
+  certifications, education, email, experience, github, linkedin, moreProjects, navLinks, pastCertifications, projects, proof, skills, type Project,
 } from "@/lib/content";
 import { resumeFile } from "@/lib/resume";
 
@@ -147,6 +147,12 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
+            <Reveal className="mt-8">
+              <h3 className="font-mono text-sm uppercase tracking-wider">Previously earned (expired)</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {pastCertifications.map((c) => <li key={c} className="chip">{c}</li>)}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
