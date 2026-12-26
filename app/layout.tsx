@@ -19,13 +19,13 @@ export const metadata: Metadata = {
 };
 
 const themeScript =
-  "try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')";
+  "try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Sets the theme before first paint: saved choice, otherwise the system setting */}
+        {/* Sets the theme before first paint: the visitor's saved choice, otherwise light */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${geistSans.variable} ${jetbrainsMono.variable} antialiased`}>

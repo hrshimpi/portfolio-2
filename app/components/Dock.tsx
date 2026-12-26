@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { email, github, linkedin } from "@/lib/content";
+import ThemeToggle from "./ThemeToggle";
 
 const path = {
   home: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z",
@@ -22,15 +23,6 @@ const Icon = ({ d }: { d: string }) => (
 const item = "dock-item grid h-9 w-9 place-items-center rounded-full text-body hover:bg-alt hover:text-heading min-[420px]:h-10 min-[420px]:w-10";
 
 export default function Dock() {
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {} // storage can be blocked; the theme still switches
-  };
-
   const inPage = [["#top", "Home", path.home], ["#experience", "Experience", path.work], ["#work", "Projects", path.projects]];
   const external = [[github, "GitHub", path.github], [linkedin, "LinkedIn", path.linkedin], [`mailto:${email}`, "Email", path.mail]];
 
@@ -45,10 +37,7 @@ export default function Dock() {
       ))}
       <Link href="/resume" aria-label="Resume" title="Resume" className={item}><Icon d={path.resume} /></Link>
       <span aria-hidden className="mx-1 h-6 w-px bg-line" />
-      <button type="button" onClick={toggleTheme} aria-label="Switch between light and dark theme" title="Theme" className={item}>
-        <span className="theme-to-light">☀︎</span>
-        <span className="theme-to-dark">☾︎</span>
-      </button>
+      <ThemeToggle className={item} />
     </nav>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const field = "mt-1 w-full rounded-xl border border-line bg-page px-4 py-3 text-base text-heading focus:border-cyan";
+const field = "mt-1 w-full rounded-xl border border-line bg-page px-4 py-3 text-base text-heading focus:border-accent";
 
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);

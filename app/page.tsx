@@ -3,6 +3,7 @@ import Link from "next/link";
 import ContactForm, { CopyEmail } from "./components/ContactForm";
 import Dock from "./components/Dock";
 import Reveal from "./components/Reveal";
+import ThemeToggle from "./components/ThemeToggle";
 import {
   certifications, education, email, experience, github, moreProjects, pastCertifications, projects, skills,
 } from "@/lib/content";
@@ -32,6 +33,7 @@ export default function Home() {
   return (
     <>
       <div aria-hidden className="dots pointer-events-none absolute inset-x-0 top-0 h-28" />
+      <ThemeToggle showLabel className="absolute right-4 top-4 z-10 min-h-11 rounded-full border border-line bg-card px-4 text-sm font-medium text-heading hover:border-heading" />
       <main id="top" className="relative mx-auto flex max-w-2xl flex-col gap-14 px-6 pb-32 pt-14 sm:pt-24">
         <section>
           <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between">
