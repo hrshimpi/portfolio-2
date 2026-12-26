@@ -46,7 +46,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-card/75 p-6">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-line p-6">
       <label className="block text-sm text-muted">Name<input className={field} name="name" autoComplete="name" required maxLength={100} /></label>
       <label className="mt-4 block text-sm text-muted">Email<input className={field} name="email" type="email" autoComplete="email" required maxLength={200} /></label>
       <label className="mt-4 block text-sm text-muted">Message<textarea className={field} name="message" rows={5} required maxLength={5000} /></label>
@@ -54,7 +54,7 @@ export default function ContactForm() {
       <button type="submit" className="btn btn-primary mt-5 w-full" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send Message"}
       </button>
-      <p role="status" className={`mt-3 text-sm ${status === "error" ? "text-red-300" : "text-ok"}`}>
+      <p role="status" className={`mt-3 text-sm ${status === "error" ? "text-danger" : "text-ok"}`}>
         {status === "sent" && "Message sent. Thank you, I'll reply soon."}
         {status === "error" && `${error}. Please email me directly instead.`}
       </p>

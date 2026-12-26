@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import { navLinks } from "@/lib/content";
 
 export default function Nav() {
@@ -41,14 +42,18 @@ export default function Nav() {
             {navLinks.map(([id, label]) => (
               <a key={id} href={`#${id}`} className={`relative py-1 text-sm hover:text-heading ${active === id ? "text-heading" : "text-muted"}`} aria-current={active === id ? "location" : undefined}>
                 {label}
-                {active === id && <span className="gradient absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full" />}
+                {active === id && <span className="bg-cyan absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full" />}
               </a>
             ))}
             <Link href="/resume" className="btn btn-outline">View Resume</Link>
+            <ThemeToggle />
           </nav>
-          <button type="button" className="min-h-11 px-2 text-sm font-semibold text-heading md:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
-            {open ? "Close" : "Menu"}
-          </button>
+          <div className="flex items-center gap-3 md:hidden">
+            <ThemeToggle />
+            <button type="button" className="min-h-11 px-2 text-sm font-semibold text-heading" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
       </header>
       {open && (

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import { email, github, linkedin, navLinks } from "@/lib/content";
 
 export default function Sidebar() {
@@ -26,8 +27,11 @@ export default function Sidebar() {
   return (
     <header id="top" className="flex flex-col justify-between gap-8 pb-10 pt-24 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-10">
       <div>
-        <Image src="/images/headshot.jpg" alt="Himanshu Shimpi" width={800} height={1000} priority sizes="120px" className="rise h-[120px] w-24 rounded-2xl border border-cyan/40 object-cover shadow-[0_0_40px_rgba(34,211,238,0.18)]" />
-        <h1 className="rise mt-5 text-4xl font-bold leading-[1.05] tracking-tight xl:text-5xl">Himanshu Shimpi</h1>
+        <div className="flex items-start justify-between gap-4">
+          <Image src="/images/headshot.jpg" alt="Himanshu Shimpi" width={800} height={1000} priority sizes="120px" className="rise h-[120px] w-24 rounded-xl object-cover" />
+          <div className="hidden lg:block"><ThemeToggle /></div>
+        </div>
+        <h1 className="rise mt-5 text-4xl font-semibold leading-[1.05] tracking-tight">Himanshu Shimpi</h1>
         <p className="eyebrow rise mt-3">Platform / Cloud Engineer — AI Infrastructure</p>
         <p className="rise mt-4 max-w-sm text-lg text-heading">I build cloud platforms and AI systems that teams can ship on with confidence.</p>
         <p className="rise mt-3 flex flex-wrap items-center gap-x-3 text-sm text-muted">
@@ -44,7 +48,7 @@ export default function Sidebar() {
       <nav aria-label="Sections" className="hidden lg:block [@media(max-height:760px)]:hidden">
         {navLinks.map(([id, label]) => (
           <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className="group flex w-max items-center gap-3 py-1.5">
-            <span className={`h-px transition-all ${active === id ? "w-16 bg-cyan" : "w-8 bg-muted/50 group-hover:w-16"}`} />
+            <span className={`h-px transition-all ${active === id ? "w-12 bg-heading" : "w-6 bg-line group-hover:w-12"}`} />
             <span className={`font-mono text-xs uppercase tracking-widest ${active === id ? "text-heading" : "text-muted group-hover:text-heading"}`}>{label}</span>
           </a>
         ))}

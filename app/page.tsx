@@ -11,7 +11,6 @@ import { resumeFile } from "@/lib/resume";
 function Heading({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
     <Reveal className="mb-10">
-      <span aria-hidden className="rule gradient" />
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="h2">{title}</h2>
       {sub && <p className="mt-3 max-w-2xl text-muted">{sub}</p>}
@@ -43,7 +42,7 @@ function Visual({ project }: { project: Project }) {
         {project.flow.map((node, i) => (
           <li key={node} className="flex w-full flex-col items-center gap-1">
             {i > 0 && <span aria-hidden className="text-cyan">↓</span>}
-            <span className="w-full rounded-lg border border-cyan/30 bg-card px-2 py-1.5 text-center">{node}</span>
+            <span className="w-full rounded-lg border border-line bg-card px-2 py-1.5 text-center">{node}</span>
           </li>
         ))}
       </ol>
@@ -55,17 +54,15 @@ export default function Home() {
   return (
     <>
       <div className="lg:hidden"><Nav /></div>
-      <div aria-hidden className="blueprint pointer-events-none fixed inset-0" />
-      <div aria-hidden className="pointer-events-none fixed -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-cyan/12 blur-[120px]" />
       <div className="wrap relative lg:grid lg:grid-cols-[5fr_7fr] lg:gap-14">
       <Sidebar />
       <main>
         <section aria-label="Highlights" className="border-y border-line py-6 lg:border-t-0 lg:pt-10">
           <p className="mb-5 text-muted">Platform engineer with 2+ years of industry experience. At Quantiphi I automated GCP infrastructure for an enterprise data migration and built a GenAI RAG chatbot on AWS Bedrock. Now pursuing my M.S. in Computer Science at UT Arlington, focused on cloud, data and AI infrastructure.</p>
-          <ul className="grid grid-cols-2 gap-4">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
             {proof.map(([big, small]) => (
-              <li key={big} className="rounded-xl border border-line bg-card/75 p-4">
-                <p className="font-mono text-sm font-semibold uppercase tracking-wider text-cyan">{big}</p>
+              <li key={big} className="border-l border-line pl-4">
+                <p className="font-mono text-sm font-semibold uppercase tracking-wider text-heading">{big}</p>
                 <p className="mt-1 text-sm text-muted">{small}</p>
               </li>
             ))}
@@ -192,7 +189,7 @@ export default function Home() {
           <div>
             <Heading eyebrow="Contact" title="Let's build something reliable." sub="I'm open to Platform, Cloud, DevOps, Data and AI infrastructure roles. The fastest way to reach me is email. I usually reply within a day." />
             <div className="grid gap-6">
-              <div className="rounded-2xl border border-line bg-card/75 p-6">
+              <div className="rounded-2xl border border-line p-6">
                 <p className="eyebrow">Email</p>
                 <a className="link mt-2 block break-all text-lg" href={`mailto:${email}`}>{email}</a>
                 <div className="mt-4"><CopyEmail email={email} /></div>
