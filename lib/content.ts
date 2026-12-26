@@ -110,15 +110,13 @@ export const experience = [
   },
 ];
 
+// Status and dates as shown on Credly on 2026-12-26
 export const certifications = [
-  { name: "Professional Data Engineer", url: "https://www.credly.com/badges/02be264e-690e-4c1e-b5fb-c46d556e2772" },
-  { name: "Professional Cloud Developer", url: "https://www.credly.com/badges/dc87a55d-6757-4cce-866c-cdbbaf0da7d6" },
-];
-
-export const pastCertifications = [
-  "Google Cloud Professional Cloud Architect",
-  "Google Cloud Associate Cloud Engineer",
-  "HashiCorp Terraform Associate",
+  { name: "Google Cloud Professional Data Engineer", status: "Active", dates: "", url: "https://www.credly.com/badges/02be264e-690e-4c1e-b5fb-c46d556e2772" },
+  { name: "Google Cloud Professional Cloud Developer", status: "Active", dates: "", url: "https://www.credly.com/badges/dc87a55d-6757-4cce-866c-cdbbaf0da7d6" },
+  { name: "Google Cloud Professional Cloud Architect", status: "Expired", dates: "Aug 2024 – Sep 2026", url: "https://www.credly.com/badges/467603ae-ac25-494a-b45c-f9bce0687d71" },
+  { name: "Google Cloud Associate Cloud Engineer", status: "Expired", dates: "Nov 2023 – Nov 2026", url: "https://www.credly.com/badges/a83311d5-6071-4a57-8eb7-8ab495231f7d" },
+  { name: "HashiCorp Certified: Terraform Associate (003)", status: "Expired", dates: "", url: "https://www.credly.com/badges/bf95109e-7e07-48dc-a570-62b7bc5e6e8f" },
 ];
 
 export const skills = [

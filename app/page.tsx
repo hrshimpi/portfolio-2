@@ -5,7 +5,7 @@ import Dock from "./components/Dock";
 import Reveal from "./components/Reveal";
 import ThemeToggle from "./components/ThemeToggle";
 import {
-  certifications, education, email, experience, github, moreProjects, pastCertifications, projects, skills,
+  certifications, education, email, experience, github, moreProjects, projects, skills,
 } from "@/lib/content";
 
 const Chips = ({ items }: { items: string[] }) => (
@@ -150,13 +150,18 @@ export default function Home() {
             <h2 className="mb-4 text-xl font-bold">Certifications</h2>
             <ul className="space-y-3">
               {certifications.map((c) => (
-                <li key={c.url} className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium text-heading">Google Cloud {c.name}</span>
-                  <a className="link text-sm" href={c.url} target="_blank" rel="noreferrer" aria-label={`Verify ${c.name} on Credly`}>Verify ↗︎</a>
+                <li key={c.url} className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-semibold">{c.name}</h3>
+                    <p className="text-sm text-muted">
+                      <span className={c.status === "Active" ? "font-medium text-accent" : ""}>{c.status}</span>
+                      {c.dates && ` · ${c.dates}`}
+                    </p>
+                  </div>
+                  <a className="link shrink-0 text-sm" href={c.url} target="_blank" rel="noreferrer" aria-label={`Verify ${c.name} on Credly`}>Verify ↗︎</a>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-muted">Previously earned (expired): {pastCertifications.join(", ")}</p>
           </Reveal>
         </section>
 
