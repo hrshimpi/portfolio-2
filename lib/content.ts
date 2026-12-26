@@ -2,21 +2,6 @@ export const email = "himanshu.shimpi.02@gmail.com";
 export const github = "https://github.com/hrshimpi";
 export const linkedin = "https://www.linkedin.com/in/himanshu-shimpi02/";
 
-export const navLinks = [
-  ["work", "Work"],
-  ["experience", "Experience"],
-  ["certifications", "Certifications"],
-  ["skills", "Skills"],
-  ["contact", "Contact"],
-] as const;
-
-export const proof = [
-  ["2+ years", "Industry experience, two years at Quantiphi"],
-  ["GCP", "Professional Data Engineer & Cloud Developer"],
-  ["M.S. CS", "UT Arlington, May 2027"],
-  ["GCP + AWS", "Terraform, Kubernetes, Airflow"],
-];
-
 export type Project = {
   category: string;
   title: string;
@@ -76,13 +61,26 @@ export const projects: Project[] = [
 ];
 
 export const moreProjects = [
-  { name: "CloudWatcher", text: "Cloud cost anomaly detection (FastAPI, React, Terraform, Slack alerts)", repo: "CloudWatcher" },
-  { name: "3D-Pose Shoplifting Detection", text: "Team course project: MotionBERT + BiGRU temporal model", repo: "cctv-shoplifting-detection" },
+  {
+    title: "CloudWatcher",
+    category: "Cloud cost monitoring",
+    problem: "Tracks daily cloud spend per service, flags unexpected cost spikes and sends Slack alerts.",
+    stack: ["FastAPI", "PostgreSQL", "React", "TypeScript", "Terraform", "GCP"],
+    repo: "CloudWatcher",
+  },
+  {
+    title: "3D-Pose Shoplifting Detection",
+    category: "Team course project",
+    problem: "Studies whether shoplifting behavior can be detected from human pose sequences, using MotionBERT and a BiGRU temporal model.",
+    stack: ["Python", "MotionBERT", "BiGRU", "Computer Vision"],
+    repo: "cctv-shoplifting-detection",
+  },
 ];
 
 export const experience = [
   {
     company: "Quantiphi",
+    title: "Platform Engineer",
     dates: "Jul 2023 – Jul 2025",
     roles: ["Platform Engineer · Mar 2024 – Jul 2025", "Framework Engineer Intern · Jul 2023 – Feb 2024"],
     bullets: [
@@ -94,6 +92,7 @@ export const experience = [
   },
   {
     company: "Neurealm",
+    title: "Software Engineer Intern",
     dates: "Dec 2022 – Jun 2023",
     roles: ["Software Engineer Intern"],
     bullets: [
@@ -122,6 +121,6 @@ export const skills = [
 ];
 
 export const education = [
-  { degree: "M.S. Computer Science", school: "University of Texas at Arlington", dates: "2025 – 2027", detail: "Focus: AI/ML, Cloud & Big Data · GPA 3.78" },
-  { degree: "B.Tech Information Technology", school: "MIT Academy of Engineering", dates: "2019 – 2023", detail: "9.14/10" },
+  { degree: "M.S. Computer Science", school: "University of Texas at Arlington", logo: "/images/UTA_logomark.png", dates: "2025 – 2027", detail: "Focus: AI/ML, Cloud & Big Data · GPA 3.78" },
+  { degree: "B.Tech Information Technology", school: "MIT Academy of Engineering", logo: "/images/MITAOE.png", dates: "2019 – 2023", detail: "9.14/10" },
 ];
