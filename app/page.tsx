@@ -1,8 +1,8 @@
 import Image from "next/image";
 import ContactForm, { CopyEmail } from "./components/ContactForm";
-import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Reveal from "./components/Reveal";
+import Sidebar from "./components/Sidebar";
 import {
   certifications, education, email, experience, github, linkedin, moreProjects, navLinks, pastCertifications, projects, proof, skills, type Project,
 } from "@/lib/content";
@@ -31,19 +31,19 @@ function Visual({ project }: { project: Project }) {
           {[0, 1, 2].map((i) => <span key={i} className="h-2.5 w-2.5 rounded-full bg-slate-600" />)}
         </div>
         <div className="overflow-hidden">
-          <Image src={project.image.src} alt={project.image.alt} width={1400} height={666} sizes="(min-width: 768px) 440px, 100vw" className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]" />
+          <Image src={project.image.src} alt={project.image.alt} width={1400} height={666} sizes="(min-width: 640px) 180px, 100vw" className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]" />
         </div>
       </div>
     );
   }
   return (
-    <div className="blueprint w-full rounded-xl border border-line bg-page p-5">
-      <p className="mb-4 font-mono text-xs text-muted">Research prototype · simulated devices</p>
-      <ol className="flex flex-col items-center gap-1 font-mono text-xs text-heading">
+    <div className="w-full rounded-xl border border-line bg-page p-3">
+      <p className="mb-3 font-mono text-[11px] leading-4 text-muted">Research prototype · simulated devices</p>
+      <ol className="flex flex-col items-center gap-1 font-mono text-[11px] leading-4 text-heading">
         {project.flow.map((node, i) => (
           <li key={node} className="flex w-full flex-col items-center gap-1">
             {i > 0 && <span aria-hidden className="text-cyan">↓</span>}
-            <span className="w-full rounded-lg border border-cyan/30 bg-card px-3 py-2 text-center">{node}</span>
+            <span className="w-full rounded-lg border border-cyan/30 bg-card px-2 py-1.5 text-center">{node}</span>
           </li>
         ))}
       </ol>
@@ -54,29 +54,32 @@ function Visual({ project }: { project: Project }) {
 export default function Home() {
   return (
     <>
-      <Nav />
+      <div className="lg:hidden"><Nav /></div>
+      <div aria-hidden className="blueprint pointer-events-none fixed inset-0" />
+      <div aria-hidden className="pointer-events-none fixed -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-cyan/12 blur-[120px]" />
+      <div className="wrap relative lg:grid lg:grid-cols-[5fr_7fr] lg:gap-14">
+      <Sidebar />
       <main>
-        <Hero />
-
-        <section aria-label="Highlights" className="border-y border-line bg-alt">
-          <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-7 lg:grid-cols-4 lg:divide-x lg:divide-line">
+        <section aria-label="Highlights" className="border-y border-line py-6 lg:border-t-0 lg:pt-10">
+          <p className="mb-5 text-muted">Platform engineer with 2+ years of industry experience. At Quantiphi I automated GCP infrastructure for an enterprise data migration and built a GenAI RAG chatbot on AWS Bedrock. Now pursuing my M.S. in Computer Science at UT Arlington, focused on cloud, data and AI infrastructure.</p>
+          <ul className="grid grid-cols-2 gap-4">
             {proof.map(([big, small]) => (
-              <li key={big} className="lg:pl-6 lg:first:pl-0">
-                <p className="font-mono text-sm font-semibold uppercase tracking-wider text-heading">{big}</p>
+              <li key={big} className="rounded-xl border border-line bg-card/75 p-4">
+                <p className="font-mono text-sm font-semibold uppercase tracking-wider text-cyan">{big}</p>
                 <p className="mt-1 text-sm text-muted">{small}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="work" className="section blueprint">
-          <div className="wrap">
+        <section id="work" className="section">
+          <div>
             <Heading eyebrow="Selected work" title="Systems I've designed and built" sub="Research and full-stack products, with the architecture behind each." />
             <div className="space-y-6">
               {projects.map((p, i) => (
                 <Reveal key={p.repo} delay={i * 0.08}>
-                  <article className="card group grid gap-6 p-5 md:grid-cols-[45fr_55fr] md:gap-8 md:p-7">
-                    <div className="flex items-center"><Visual project={p} /></div>
+                  <article className="card group grid gap-5 p-5 sm:grid-cols-[180px_1fr]">
+                    <div className="self-start"><Visual project={p} /></div>
                     <div>
                       <p className="eyebrow">{p.category}</p>
                       <h3 className="mt-2 text-xl font-bold md:text-[1.35rem]">{p.title}</h3>
@@ -84,9 +87,7 @@ export default function Home() {
                       <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.95rem] text-muted marker:text-cyan">
                         {p.bullets.map((b) => <li key={b}>{b}</li>)}
                       </ul>
-                      <p className="mt-4 font-mono text-xs leading-6 text-body">{p.flow.join(" → ")}</p>
-                      {p.note && <p className="font-mono text-xs text-muted">{p.note}</p>}
-                      <div className="mt-4"><Chips items={p.stack} /></div>
+                                            <div className="mt-4"><Chips items={p.stack} /></div>
                       <a className="btn btn-outline mt-5" href={`${github}/${p.repo}`} target="_blank" rel="noreferrer">View on GitHub <span aria-hidden>↗︎</span></a>
                     </div>
                   </article>
@@ -107,8 +108,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="section bg-alt">
-          <div className="wrap">
+        <section id="experience" className="section">
+          <div>
             <Heading eyebrow="Experience" title="Where I've worked" />
             <ol className="border-l border-line">
               {experience.map((job) => (
@@ -134,7 +135,7 @@ export default function Home() {
         </section>
 
         <section id="certifications" className="section">
-          <div className="wrap">
+          <div>
             <Heading eyebrow="Certifications" title="Verified credentials" />
             <div className="grid gap-5 md:grid-cols-2">
               {certifications.map((c, i) => (
@@ -156,12 +157,12 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="section bg-alt">
-          <div className="wrap">
+        <section id="skills" className="section">
+          <div>
             <Heading eyebrow="Skills" title="What I work with" />
             <div className="space-y-7">
               {skills.map(([group, list]) => (
-                <Reveal key={group} className="grid gap-3 md:grid-cols-[220px_1fr]">
+                <Reveal key={group} className="grid gap-3">
                   <h3 className="font-mono text-sm uppercase tracking-wider">{group}</h3>
                   <Chips items={list.split(", ")} />
                 </Reveal>
@@ -171,7 +172,7 @@ export default function Home() {
         </section>
 
         <section id="education" className="section">
-          <div className="wrap">
+          <div>
             <Heading eyebrow="Education" title="Where I studied" />
             <ul className="divide-y divide-line border-y border-line">
               {education.map((e) => (
@@ -187,10 +188,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="section blueprint bg-alt">
-          <div className="wrap">
+        <section id="contact" className="section">
+          <div>
             <Heading eyebrow="Contact" title="Let's build something reliable." sub="I'm open to Platform, Cloud, DevOps, Data and AI infrastructure roles. The fastest way to reach me is email. I usually reply within a day." />
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6">
               <div className="rounded-2xl border border-line bg-card/75 p-6">
                 <p className="eyebrow">Email</p>
                 <a className="link mt-2 block break-all text-lg" href={`mailto:${email}`}>{email}</a>
@@ -207,7 +208,8 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-line py-10">
+      </div>
+      <footer className="relative border-t border-line py-10">
         <div className="wrap flex flex-col gap-4 text-sm md:flex-row md:justify-between">
           <div>
             <p className="text-heading">© 2026 Himanshu Shimpi</p>
