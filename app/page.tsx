@@ -26,7 +26,7 @@ function Divider({ label, title, sub }: { label: string; title: string; sub: str
   );
 }
 
-const cards = [...projects, ...moreProjects.map((p) => ({ ...p, bullets: [] as string[], flow: [] as string[], image: undefined }))];
+const cards = [...projects, ...moreProjects.map((p) => ({ ...p, bullets: [] as string[], flow: [] as string[] }))];
 
 export default function Home() {
   return (
@@ -90,10 +90,10 @@ export default function Home() {
         </section>
 
         <section id="work">
-          <Divider label="My Projects" title="Check out my work" sub="Research and full-stack products, each with the code on GitHub." />
+          <Divider label="My Projects" title="Check out my work" sub="Research and full-stack products I have built." />
           <div className="grid gap-4 sm:grid-cols-2">
             {cards.map((p, i) => (
-              <Reveal key={p.repo} delay={(i % 2) * 0.08} className={`h-full ${i === cards.length - 1 && cards.length % 2 ? "sm:col-span-2" : ""}`}>
+              <Reveal key={p.title} delay={(i % 2) * 0.08} className={`h-full ${i === cards.length - 1 && cards.length % 2 ? "sm:col-span-2" : ""}`}>
                 <article className="card flex h-full flex-col overflow-hidden">
                   <div className="h-36 shrink-0 overflow-hidden border-b border-line bg-alt">
                     {p.image ? (
@@ -116,7 +116,7 @@ export default function Home() {
                     )}
                     <div className="mt-auto space-y-3 pt-2">
                       <Chips items={p.stack} />
-                      <a className="link inline-block text-sm font-medium" href={`${github}/${p.repo}`} target="_blank" rel="noreferrer">Source on GitHub ↗︎</a>
+                      {"repo" in p && <a className="link inline-block text-sm font-medium" href={`${github}/${p.repo}`} target="_blank" rel="noreferrer">Source on GitHub ↗︎</a>}
                     </div>
                   </div>
                 </article>

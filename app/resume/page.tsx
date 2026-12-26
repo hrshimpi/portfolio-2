@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { hasLocalResume, resumeEmbed, resumeFile } from "@/lib/resume";
 
-export const metadata: Metadata = { title: "Resume — Himanshu Shimpi" };
+export const metadata: Metadata = { title: "Resume | Himanshu Shimpi" };
 
 export default function ResumePage() {
   return (
     <main className="wrap flex min-h-screen flex-col gap-4 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold">Himanshu Shimpi — Resume</h1>
+        <h1 className="text-xl font-bold">Himanshu Shimpi | Resume</h1>
         <div className="flex flex-wrap gap-3">
           <a className="btn btn-primary" href={resumeFile} {...(hasLocalResume ? { download: true } : { target: "_blank", rel: "noreferrer" })}>
             Download PDF

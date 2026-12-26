@@ -6,7 +6,7 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
-const title = "Himanshu Shimpi — Platform / Cloud Engineer";
+const title = "Himanshu Shimpi | Platform / Cloud Engineer";
 const description =
   "Platform Engineer (ex-Quantiphi) building cloud platforms and AI infrastructure on GCP and AWS. M.S. Computer Science, UT Arlington '27.";
 

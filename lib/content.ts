@@ -32,7 +32,7 @@ export const projects: Project[] = [
   },
   {
     category: "AI product · Full-stack · RAG",
-    title: "Orion — AI Data Analyst",
+    title: "Orion: AI Data Analyst",
     problem: "Upload data and documents, ask questions in plain English, and get validated charts with cited sources.",
     bullets: [
       "Infers schema and column statistics first, then computes chart data server-side, retrying when the model proposes invalid columns or types.",
@@ -46,7 +46,7 @@ export const projects: Project[] = [
   },
   {
     category: "Full-stack · Marketplace",
-    title: "Find Me Home — Rental Marketplace",
+    title: "Find Me Home: Rental Marketplace",
     problem: "A rental platform where owners list properties and tenants search, review and message them.",
     bullets: [
       "Separate owner and tenant experiences with JWT authentication, guarded routes and per-listing messaging.",
@@ -61,6 +61,13 @@ export const projects: Project[] = [
 ];
 
 export const moreProjects = [
+  {
+    title: "Docify: Blockchain Document Storage",
+    category: "Backend and web",
+    problem: "Tamper-proof document verification using IPFS and blockchain records, with Go APIs and deterministic hashing.",
+    stack: ["Go", "IPFS", "Blockchain", "JavaScript"],
+    image: { src: "/images/docify.webp", alt: "Docify sign in screen" },
+  },
   {
     title: "CloudWatcher",
     category: "Cloud cost monitoring",
